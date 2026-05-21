@@ -1,0 +1,29 @@
+services:
+  forecaster:
+    container_name: forecaster
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bin/rails server -b 0.0.0.0 -p 3000
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      REDIS_URL: redis://redis:6379/0
+      OWM_API_KEY: ${OWM_API_KEY:-}
+    depends_on:
+      - redis
+    tty: true
+    stdin_open: true
+
+  redis:
+    container_name: forecaster-redis
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  bundle_cache:

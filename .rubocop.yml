@@ -1,0 +1,69 @@
+plugins:
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-performance
+
+AllCops:
+  TargetRubyVersion: 4.0
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "db/schema.rb"
+    - "node_modules/**/*"
+    - "tmp/**/*"
+    - "vendor/**/*"
+    - "log/**/*"
+    - "storage/**/*"
+    - "public/**/*"
+    - "config/initializers/inflections.rb"
+    - "config/initializers/filter_parameter_logging.rb"
+    - "config/initializers/assets.rb"
+    - "config/initializers/content_security_policy.rb"
+    - "config/puma.rb"
+    - "config/environment.rb"
+    - "config/boot.rb"
+    - "config/application.rb"
+    - "config/environments/*.rb"
+
+Metrics/MethodLength:
+  Max: 6
+  CountAsOne: ["array", "hash", "heredoc"]
+
+Metrics/ClassLength:
+  Max: 120
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/routes.rb"
+
+Layout/LineLength:
+  Max: 120
+
+Naming/MethodName:
+  AllowedPatterns:
+    - "^_[a-z]"
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Max: 10
+
+RSpec/MultipleExpectations:
+  Max: 1
+
+RSpec/NamedSubject:
+  Enabled: true
+
+RSpec/DescribeClass:
+  Exclude:
+    - "spec/system/**/*"
+    - "spec/requests/**/*"
+
+RSpec/NestedGroups:
+  Max: 5
