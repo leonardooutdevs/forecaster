@@ -1,0 +1,16 @@
+<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-6">
+  <header class="space-y-2">
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900"><%= t('forecasts.title') %></h1>
+    <p class="text-slate-600"><%= t('forecasts.subtitle') %></p>
+  </header>
+
+  <%= render 'form' %>
+
+  <% if @result.error %>
+    <%= render 'error', error: @result.error %>
+  <% end %>
+
+  <% if @result.forecast %>
+    <%= render 'result', forecast: @result.forecast, from_cache: @result.from_cache %>
+  <% end %>
+</div>

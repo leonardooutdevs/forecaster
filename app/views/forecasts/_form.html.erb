@@ -1,0 +1,22 @@
+<%= form_with url: forecasts_path, method: :get, local: true, class: 'bg-white border border-slate-200 rounded-lg p-4 sm:p-6 space-y-4' do |form| %>
+  <div class="space-y-2">
+    <%= form.label :address, t('forecasts.form.address_label'), class: 'block text-sm font-medium text-slate-700' %>
+    <%= form.text_field :address,
+                        value: params[:address],
+                        placeholder: t('forecasts.form.address_placeholder'),
+                        autofocus: true,
+                        class: 'w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500' %>
+  </div>
+
+  <div class="space-y-2">
+    <%= form.label :zip, t('forecasts.form.zip_hint_label'), class: 'block text-sm font-medium text-slate-700' %>
+    <%= form.text_field :zip,
+                        value: params[:zip],
+                        placeholder: t('forecasts.form.zip_hint_placeholder'),
+                        class: 'w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500' %>
+  </div>
+
+  <%= form.submit t('forecasts.form.submit'),
+                  data: { turbo_submits_with: t('forecasts.form.submit_loading') },
+                  class: 'inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 cursor-pointer min-h-[44px]' %>
+<% end %>

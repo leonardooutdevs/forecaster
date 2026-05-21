@@ -22,4 +22,8 @@ RSpec.configure do |config|
     Rails.cache.clear
     Geocoder::Lookup::Test.reset
   end
+
+  config.before(:each, type: :request) do
+    host! 'localhost'
+  end
 end

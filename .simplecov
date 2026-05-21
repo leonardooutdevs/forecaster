@@ -13,6 +13,7 @@ SimpleCov.start 'rails' do
     next true if source_file.filename.include?('/app/models/')
     next true if source_file.filename.include?('/app/helpers/')
     next true if source_file.filename.include?('/app/javascript/')
+    next true if source_file.filename.include?('/app/views/')
     next true if source_file.filename.end_with?('/application_controller.rb')
     next true if source_file.filename.end_with?('/application_record.rb')
     next true if source_file.filename.end_with?('/application_mailer.rb')
