@@ -140,15 +140,43 @@ RSpec.describe ResolveLocation do
         it { is_expected.to be_nil }
       end
 
-      context 'when geocoder returns a result without postal_code' do
+      context 'when geocoder returns no postal_code and reverse also returns none' do
         let(:address) { 'somewhere with no postcode' }
         let(:hint) { nil }
 
         before do
-          Geocoder::Lookup::Test.add_stub(
-            address,
-            [{ 'latitude' => 40.758, 'longitude' => -73.985 }]
+          Geocoder::Lookup::Test.add_stub(address, [{ 'latitude' => 40.758, 'longitude' => -73.985 }])
+          Geocoder::Lookup::Test.add_stub([40.758, -73.985], [])
+        end
+
+        it { is_expected.to be_nil }
+      end
+
+      context 'when forward geocoder lacks postal_code but reverse provides one' do
+        let(:address) { 'Florianópolis, SC' }
+        let(:hint) { nil }
+        let(:expected_zip) { described_class::ZipCode.new(digits: '88010100', format: :br) }
+
+        before do
+          Geocoder::Lookup::Test.add_stub(address, [{ 'latitude' => -27.59, 'longitude' => -48.55 }])
+          Geocoder::Lookup::Test.add_stub([-27.59, -48.55], [{ 'postal_code' => '88010-100' }])
+        end
+
+        it do
+          expect(result).to eq(
+            described_class::Location.new(zip_code: expected_zip, latitude: -27.59, longitude: -48.55)
           )
+        end
+      end
+
+      context 'when reverse geocoder raises an error' do
+        let(:address) { 'somewhere flaky' }
+        let(:hint) { nil }
+
+        before do
+          Geocoder::Lookup::Test.add_stub(address, [{ 'latitude' => 1.0, 'longitude' => 2.0 }])
+          allow(Geocoder).to receive(:search).with([1.0, 2.0]).and_raise(Geocoder::Error)
+          allow(Geocoder).to receive(:search).with(address).and_call_original
         end
 
         it { is_expected.to be_nil }
@@ -163,6 +191,7 @@ RSpec.describe ResolveLocation do
             address,
             [{ 'postal_code' => 'XYZ', 'latitude' => 40.758, 'longitude' => -73.985 }]
           )
+          Geocoder::Lookup::Test.add_stub([40.758, -73.985], [])
         end
 
         it { is_expected.to be_nil }

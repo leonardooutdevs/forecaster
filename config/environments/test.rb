@@ -22,6 +22,8 @@ Rails.application.configure do
   config.consider_all_requests_local = true
   config.cache_store = :memory_store
 
+  config.active_job.queue_adapter = :test
+
   config.middleware.delete ActionDispatch::HostAuthorization
 
   # Render exception templates for rescuable exceptions and raise for other exceptions.

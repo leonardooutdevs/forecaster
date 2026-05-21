@@ -18,9 +18,13 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
+  config.include ActiveJob::TestHelper
+
   config.before do
     Rails.cache.clear
     Geocoder::Lookup::Test.reset
+    ActiveJob::Base.queue_adapter = :test
+    ActiveJob::Base.queue_adapter.enqueued_jobs.clear
   end
 
   config.before(:each, type: :request) do

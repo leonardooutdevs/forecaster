@@ -13,11 +13,34 @@ services:
     environment:
       RAILS_ENV: development
       REDIS_URL: redis://redis:6379/0
+      REDIS_SIDEKIQ_URL: redis://redis:6379/1
+      REDIS_CABLE_URL: redis://redis:6379/2
+      REDIS_RECENTS_URL: redis://redis:6379/3
       OWM_API_KEY: ${OWM_API_KEY:-}
     depends_on:
       - redis
     tty: true
     stdin_open: true
+
+  sidekiq:
+    container_name: forecaster-sidekiq
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    environment:
+      RAILS_ENV: development
+      REDIS_URL: redis://redis:6379/0
+      REDIS_SIDEKIQ_URL: redis://redis:6379/1
+      REDIS_CABLE_URL: redis://redis:6379/2
+      REDIS_RECENTS_URL: redis://redis:6379/3
+      OWM_API_KEY: ${OWM_API_KEY:-}
+    depends_on:
+      - redis
+      - forecaster
 
   redis:
     container_name: forecaster-redis

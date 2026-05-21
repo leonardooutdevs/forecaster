@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>">
+<html lang="<%= I18n.locale %>" data-controller="dark-mode">
   <head>
     <title><%= content_for(:title) || t('forecasts.title') %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <meta name="forecast-channel-token" content="<%= @channel_token %>">
+    <meta name="view-transition" content="same-origin">
 
     <%= yield :head %>
 
@@ -13,9 +15,21 @@
 
     <%= stylesheet_link_tag 'tailwind', 'data-turbo-track': 'reload' %>
     <%= stylesheet_link_tag :app, 'data-turbo-track': 'reload' %>
+    <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-    <%= yield %>
+  <body data-controller="layout-dock background-condition"
+        data-searching="<%= @searching ? 'true' : 'false' %>"
+        class="min-h-screen text-slate-900 dark:text-slate-100 antialiased bg-condition-clear">
+    <div class="particles-layer" id="particles-layer"></div>
+
+    <header class="sticky top-0 z-20 px-4 sm:px-6 py-3 flex items-center justify-between">
+      <h1 class="font-display text-2xl sm:text-3xl"><%= t('forecasts.title') %></h1>
+      <%= render 'forecasts/dark_mode_toggle' %>
+    </header>
+
+    <main class="relative z-10">
+      <%= yield %>
+    </main>
   </body>
 </html>

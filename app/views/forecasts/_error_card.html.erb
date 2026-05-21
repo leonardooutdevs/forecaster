@@ -1,0 +1,6 @@
+<div class="glass-error-amber rounded-2xl p-4 sm:p-5" role="alert">
+  <p class="text-sm font-medium"><%= t("forecasts.errors.#{error}", default: t('forecasts.errors.unknown')) %></p>
+  <% if local_assigns[:address].present? %>
+    <p class="mt-2 text-xs opacity-70 font-mono"><%= address %></p>
+  <% end %>
+</div>

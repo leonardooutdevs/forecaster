@@ -37,8 +37,15 @@ class ResolveLocation < ApplicationService
     result = _geocode
     return unless result
 
-    zip = _parse_zip(result.postal_code)
+    zip = _parse_zip(result.postal_code) || _zip_from_reverse(result)
     Location.new(zip_code: zip, latitude: result.latitude, longitude: result.longitude) if zip
+  end
+
+  def _zip_from_reverse(forward)
+    reverse = Geocoder.search([forward.latitude, forward.longitude]).first
+    _parse_zip(reverse&.postal_code)
+  rescue Geocoder::Error
+    nil
   end
 
   def _wrap(zip_code)

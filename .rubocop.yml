@@ -63,6 +63,8 @@ RSpec/ExampleLength:
 
 RSpec/MultipleExpectations:
   Max: 1
+  Exclude:
+    - "spec/system/**/*"
 
 RSpec/NamedSubject:
   Enabled: true
@@ -81,3 +83,4 @@ RSpec/MultipleMemoizedHelpers:
 RSpec/SpecFilePathFormat:
   Exclude:
     - "spec/requests/**/*"
+    - "spec/channels/**/*"

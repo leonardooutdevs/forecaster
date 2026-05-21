@@ -2,13 +2,19 @@ pt-BR:
   forecasts:
     title: Previsão do Tempo
     subtitle: Veja o clima atual e a previsão de 7 dias para qualquer endereço.
+    dark_mode:
+      toggle: Alternar modo escuro
     form:
       address_label: Endereço
       address_placeholder: ex. Av. Paulista, São Paulo
       zip_hint_label: Já sabe o CEP?
       zip_hint_placeholder: ex. 01304-001
+      segment_address: Endereço
+      segment_zip: CEP
       submit: Buscar previsão
       submit_loading: Carregando…
+    recents:
+      heading: Buscas recentes
     result:
       current_temperature: Agora
       high: Máxima
@@ -28,4 +34,5 @@ pt-BR:
       unresolvable_address: Não conseguimos identificar um CEP para esse endereço. Tente um input mais específico ou preencha o campo de CEP.
       invalid_location: Essa localização não é reconhecida pelo serviço de clima. Tente um endereço diferente.
       weather_service_unavailable: O serviço de clima está temporariamente indisponível. Tente novamente em alguns minutos.
+      search_timed_out: A busca demorou demais para responder. Tente novamente.
       unknown: Algo deu errado. Tente novamente.

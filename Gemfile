@@ -14,7 +14,11 @@ gem 'sqlite3', '>= 2.1'
 
 gem 'puma', '>= 5.0'
 
+gem 'connection_pool'
+
 gem 'redis'
+
+gem 'sidekiq'
 
 gem 'rails-i18n'
 

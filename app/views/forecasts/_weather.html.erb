@@ -1,0 +1,35 @@
+<%
+  range = forecast.high_celsius - forecast.low_celsius
+  temp_position = range.zero? ? 50 : (((forecast.current_celsius - forecast.low_celsius) / range) * 100).clamp(0, 100).round
+%>
+
+<div data-condition="<%= forecast.current_condition %>"
+     class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 min-h-[8rem]"
+     style="--temp-position: <%= temp_position %>;">
+  <div class="flex items-start justify-between gap-3">
+    <div class="space-y-1">
+      <p class="text-xs uppercase tracking-wide opacity-60"><%= t('forecasts.result.current_temperature') %></p>
+      <p class="font-mono text-5xl sm:text-6xl tabular-nums"><%= t('forecasts.result.degrees', value: forecast.current_celsius) %></p>
+      <p class="text-sm opacity-80"><%= t("forecasts.conditions.#{forecast.current_condition}") %></p>
+    </div>
+
+    <% if from_cache %>
+      <span class="inline-flex items-center px-2 py-1 text-xs glass-card rounded-full"
+            role="status"
+            aria-label="<%= t('forecasts.result.cache_indicator') %>">
+        <%= t('forecasts.result.cache_indicator') %>
+      </span>
+    <% end %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 text-sm">
+    <div class="space-y-1">
+      <p class="text-xs uppercase tracking-wide opacity-60"><%= t('forecasts.result.high') %></p>
+      <p class="font-mono"><%= t('forecasts.result.degrees', value: forecast.high_celsius) %></p>
+    </div>
+    <div class="space-y-1">
+      <p class="text-xs uppercase tracking-wide opacity-60"><%= t('forecasts.result.low') %></p>
+      <p class="font-mono"><%= t('forecasts.result.degrees', value: forecast.low_celsius) %></p>
+    </div>
+  </div>
+</div>

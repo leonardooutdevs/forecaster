@@ -2,13 +2,19 @@ en:
   forecasts:
     title: Weather Forecast
     subtitle: Get the current weather and a 7-day outlook for any address.
+    dark_mode:
+      toggle: Toggle dark mode
     form:
       address_label: Address
       address_placeholder: e.g. Times Square, New York
       zip_hint_label: Already know the zip code?
       zip_hint_placeholder: e.g. 10036
+      segment_address: Address
+      segment_zip: Zip Code
       submit: Get forecast
       submit_loading: Loading…
+    recents:
+      heading: Recent searches
     result:
       current_temperature: Current
       high: High
@@ -28,4 +34,5 @@ en:
       unresolvable_address: We could not identify a zip code for that address. Try a more specific input or fill in the zip code field.
       invalid_location: That location is not recognized by the weather service. Try a different address.
       weather_service_unavailable: The weather service is temporarily unavailable. Please try again in a few minutes.
+      search_timed_out: The search took too long to respond. Please try again.
       unknown: Something went wrong. Please try again.

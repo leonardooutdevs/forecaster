@@ -1,8 +1,0 @@
-<% user_fixable = %i[unresolvable_address invalid_location].include?(error) %>
-<% palette = user_fixable ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-rose-50 border-rose-400 text-rose-900' %>
-
-<div class="border-l-4 rounded p-4 <%= palette %>" role="alert">
-  <p class="text-sm">
-    <%= t("forecasts.errors.#{error}", default: t('forecasts.errors.unknown')) %>
-  </p>
-</div>

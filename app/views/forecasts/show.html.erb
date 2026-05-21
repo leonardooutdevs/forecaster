@@ -1,16 +1,19 @@
-<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-6">
-  <header class="space-y-2">
-    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900"><%= t('forecasts.title') %></h1>
-    <p class="text-slate-600"><%= t('forecasts.subtitle') %></p>
-  </header>
+<div class="min-h-[calc(100vh-4rem)] flex flex-col">
+  <% if @searching %>
+    <div class="max-w-3xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-4">
+      <%= render 'form' %>
 
-  <%= render 'form' %>
-
-  <% if @result.error %>
-    <%= render 'error', error: @result.error %>
-  <% end %>
-
-  <% if @result.forecast %>
-    <%= render 'result', forecast: @result.forecast, from_cache: @result.from_cache %>
+      <%= turbo_stream_from "forecast:#{@channel_token}" %>
+      <div class="result-frame"
+           data-controller="forecast-timeout"
+           data-forecast-timeout-weather-slot-value="forecast_weather_slot"
+           data-forecast-timeout-timeout-message-value="<%= t('forecasts.errors.search_timed_out') %>">
+        <%= render 'result' %>
+      </div>
+    </div>
+  <% else %>
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
+      <%= render 'form' %>
+    </div>
   <% end %>
 </div>

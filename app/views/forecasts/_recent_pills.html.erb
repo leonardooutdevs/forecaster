@@ -1,0 +1,15 @@
+<% return if searches.empty? %>
+
+<nav data-controller="recent-pill" aria-label="<%= t('forecasts.recents.heading') %>" class="-mx-1 pt-1">
+  <div class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 px-1 hide-scrollbar">
+    <% searches.each do |entry| %>
+      <button type="button"
+              data-recent-pill-address-value="<%= entry.address %>"
+              data-action="click->recent-pill#fill"
+              class="glass-card flex-none snap-start min-h-[44px] px-3 rounded-full text-sm font-mono flex items-center gap-2 cursor-pointer">
+        <span class="truncate max-w-[12rem]"><%= entry.address %></span>
+        <span class="text-xs opacity-70"><%= t('forecasts.result.degrees', value: entry.current_celsius) %></span>
+      </button>
+    <% end %>
+  </div>
+</nav>
