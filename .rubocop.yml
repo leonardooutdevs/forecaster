@@ -45,6 +45,10 @@ Naming/MethodName:
   AllowedPatterns:
     - "^_[a-z]"
 
+Lint/MissingSuper:
+  AllowedParentClasses:
+    - ApplicationService
+
 Style/Documentation:
   Enabled: false
 

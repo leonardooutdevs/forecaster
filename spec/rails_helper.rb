@@ -9,6 +9,8 @@ require 'webmock/rspec'
 
 WebMock.disable_net_connect!(allow_localhost: true)
 
+Geocoder.configure(lookup: :test)
+
 Rails.root.glob('spec/support/**/*.rb').each { |f| require f }
 
 RSpec.configure do |config|
@@ -16,5 +18,8 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
-  config.before { Rails.cache.clear }
+  config.before do
+    Rails.cache.clear
+    Geocoder::Lookup::Test.reset
+  end
 end
